@@ -1,0 +1,16 @@
+# ==============================================================================
+# Project Dependencies — PDD2026 Robust Segmentation
+# ==============================================================================
+# Status: PLACEHOLDER (Initial Setup)
+#
+# Final package list and pinned versions will be recorded after hardware,
+# Python, PyTorch, and CUDA environments on both research machines (Farros and
+# Rofa) are verified via `notebooks/00_environment_check.ipynb`.
+#
+# Planned dependency categories (unpinned placeholders — do not install yet):
+# - Core deep learning framework (e.g., torch, torchvision)
+# - Segmentation model architectures (e.g., segmentation-models-pytorch)
+# - Image processing & degradation/augmentation (e.g., opencv-python, albumentations, Pillow)
+# - Numerical & tabular utilities (e.g., numpy, pandas, scipy, scikit-learn)
+# - Configuration & experiment utilities (e.g., pyyaml, tqdm)
+# - Visualisation & notebook environment (e.g., matplotlib, seaborn, jupyterlab, ipykernel)
