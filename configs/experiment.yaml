@@ -22,9 +22,8 @@ project:
 # Dataset Paths
 # ------------------------------------------------------------------------------
 paths:
-  # Local raw dataset folder currently located at:
-  # D:/Kuliah/Semester 5/PCD/PDD2026-RobustSegmentation/PDD Dataset/FinalDataset_1024
-  raw_dataset_dir: null           # TBD: path to raw PDD2026 Version 2 dataset
+  # Local raw PDD2026 Version 2 dataset directory (ignored by Git)
+  raw_dataset_dir: "data/raw/FinalDataset_1024"
   processed_dataset_dir: "data/processed"
   splits_dir: "data/splits"
   corrupted_test_dir: "data/corrupted_test"

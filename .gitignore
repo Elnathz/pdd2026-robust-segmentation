@@ -52,8 +52,6 @@ htmlcov/
 # Datasets (Raw, Processed, Splits, and Generated Corrupted Test Sets)
 # Keep empty directory structure visible on GitHub via .gitkeep
 # ------------------------------------------------------------------------------
-PDD Dataset/
-
 data/raw/**
 !data/raw/
 !data/raw/**/

@@ -6,7 +6,7 @@
 
 - **Name:** Pavement Deformation Dataset 2026 (PDD2026) — Version 2
 - **Repository URL:** https://data.mendeley.com/datasets/fgtjn9kjkd/2
-- **Local Raw Location (not tracked by Git):** `PDD Dataset/FinalDataset_1024/` (relative to repository root on Farros's workstation)
+- **Local Raw Location (not tracked by Git):** `data/raw/FinalDataset_1024/` (relative to repository root; keep identical on both Farros's and Rofa's workstations)
 
 > _Placeholder: Add full bibliographic citation and dataset licence terms._
 
