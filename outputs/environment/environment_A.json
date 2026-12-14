@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "workstation": "A",
+  "role": "Farros / U-Net E1–E2",
+  "captured_utc": "2026-12-14T13:47:09.270988+00:00",
+  "git_commit": "3f08820adf2ef4dafde9e5b7b518d396b98e1f09",
+  "file_sha256": {
+    "configs/experiment.yaml": "0324ec56bfcf232b3d175657e1ad624403777455ff300d4330294dbfbd78d454",
+    "configs/degradation.yaml": "19f37b4827a39c5667a10dac5434f492aa3c06fbe2b7f9bbf8e7a1ab15792ede",
+    "requirements.txt": "c37a8fcdbaf3147c3eb760aed1a18e27f0ffcc07e85192e8835da90209b155e8"
+  },
+  "hardware": {
+    "Device": "LENOVO 83F0",
+    "CPU": "Intel(R) Core(TM) Ultra 7 255HX",
+    "Physical cores": 20,
+    "Logical cores": 20,
+    "System memory (GiB)": 31.43,
+    "Operating system": "Windows-11-10.0.26300-SP0",
+    "Architecture": "AMD64",
+    "Storage total (GiB)": 462.84,
+    "Storage free (GiB)": 174.2
+  },
+  "nvidia_inventory": [
+    {
+      "physical_index": "0",
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "memory_MiB": "8151",
+      "driver_version": "621.40"
+    }
+  ],
+  "python": {
+    "Python": "3.14.6",
+    "Implementation": "CPython",
+    "Virtual environment": true,
+    "Environment manager": "conda"
+  },
+  "pip_check": {
+    "ok": true,
+    "stdout": "No broken requirements found.",
+    "stderr": ""
+  },
+  "cuda": {
+    "available": false,
+    "GPU": null,
+    "GPU memory (GiB)": null,
+    "CUDA runtime": null,
+    "cuDNN": null,
+    "compute_capability": null,
+    "PyTorch": "2.14.1+cpu",
+    "FP16 smoke": "NOT_RUN",
+    "FP32 smoke": "NOT_RUN"
+  },
+  "packages": {
+    "torch": {
+      "version": "2.14.1",
+      "import": "PASS"
+    },
+    "torchvision": {
+      "version": "0.29.1",
+      "import": "PASS"
+    },
+    "segmentation-models-pytorch": {
+      "version": null,
+      "import": "FAIL: No module named 'segmentation_models_pytorch'"
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "import": "PASS"
+    },
+    "pandas": {
+      "version": "3.0.3",
+      "import": "PASS"
+    },
+    "opencv-python": {
+      "version": "5.0.0.93",
+      "import": "PASS"
+    },
+    "Pillow": {
+      "version": "12.3.0",
+      "import": "PASS"
+    },
+    "albumentations": {
+      "version": "2.0.8",
+      "import": "PASS"
+    },
+    "scipy": {
+      "version": "1.18.0",
+      "import": "PASS"
+    },
+    "scikit-learn": {
+      "version": "1.9.0",
+      "import": "PASS"
+    },
+    "PyYAML": {
+      "version": "6.0.3",
+      "import": "PASS"
+    },
+    "tqdm": {
+      "version": "4.68.2",
+      "import": "PASS"
+    },
+    "matplotlib": {
+      "version": "3.11.0",
+      "import": "PASS"
+    },
+    "seaborn": {
+      "version": "0.13.2",
+      "import": "PASS"
+    },
+    "jupyterlab": {
+      "version": "4.5.9",
+      "import": "PASS"
+    },
+    "ipykernel": {
+      "version": "6.31.0",
+      "import": "PASS"
+    },
+    "psutil": {
+      "version": "7.2.2",
+      "import": "PASS"
+    }
+  },
+  "draft_config_fields": [
+    "data.input_resolution",
+    "model.pretrained_weights",
+    "training.optimiser",
+    "training.learning_rate",
+    "training.weight_decay",
+    "training.batch_size",
+    "training.num_epochs",
+    "training.training_precision",
+    "loss.formulation",
+    "loss.loss_weighting",
+    "scheduler.name",
+    "reproducibility.random_seeds",
+    "reproducibility.deterministic",
+    "checkpointing.monitor_metric",
+    "checkpointing.mode",
+    "checkpointing.save_best_only",
+    "degradation.training_augmentation.transformation_order",
+    "degradation.training_augmentation.probabilities.overall_apply_prob",
+    "degradation.training_augmentation.probabilities.gaussian_noise_prob",
+    "degradation.training_augmentation.probabilities.gaussian_blur_prob",
+    "degradation.training_augmentation.probabilities.brightness_contrast_prob",
+    "degradation.training_augmentation.gaussian_noise.mean",
+    "degradation.training_augmentation.gaussian_noise.std_range",
+    "degradation.training_augmentation.gaussian_blur.kernel_size_range",
+    "degradation.training_augmentation.gaussian_blur.sigma_range",
+    "degradation.training_augmentation.brightness_contrast.brightness_limit",
+    "degradation.training_augmentation.brightness_contrast.contrast_limit",
+    "degradation.test_corruption.fixed_corruption_seed",
+    "degradation.test_corruption.corruption_severity",
+    "degradation.test_corruption.combined_transformation_order",
+    "degradation.test_corruption.conditions.T1.params.mean",
+    "degradation.test_corruption.conditions.T1.params.std",
+    "degradation.test_corruption.conditions.T2.params.kernel_size",
+    "degradation.test_corruption.conditions.T2.params.sigma",
+    "degradation.test_corruption.conditions.T3.params.brightness_factor",
+    "degradation.test_corruption.conditions.T3.params.contrast_factor"
+  ],
+  "model_smoke": {
+    "Model smoke": "NOT_RUN"
+  },
+  "checks": [
+    {
+      "check": "Dependency consistency (pip check)",
+      "status": "PASS",
+      "detail": "No broken requirements found."
+    },
+    {
+      "check": "CUDA availability",
+      "status": "FAIL",
+      "detail": "None"
+    },
+    {
+      "check": "FP32 smoke",
+      "status": "PENDING",
+      "detail": "NOT_RUN"
+    },
+    {
+      "check": "FP16 smoke",
+      "status": "PENDING",
+      "detail": "NOT_RUN"
+    },
+    {
+      "check": "Import torch",
+      "status": "PASS",
+      "detail": "2.14.1: PASS"
+    },
+    {
+      "check": "Import torchvision",
+      "status": "PASS",
+      "detail": "0.29.1: PASS"
+    },
+    {
+      "check": "Import segmentation-models-pytorch",
+      "status": "FAIL",
+      "detail": "None: FAIL: No module named 'segmentation_models_pytorch'"
+    },
+    {
+      "check": "Import numpy",
+      "status": "PASS",
+      "detail": "2.4.6: PASS"
+    },
+    {
+      "check": "Import pandas",
+      "status": "PASS",
+      "detail": "3.0.3: PASS"
+    },
+    {
+      "check": "Import opencv-python",
+      "status": "PASS",
+      "detail": "5.0.0.93: PASS"
+    },
+    {
+      "check": "Import Pillow",
+      "status": "PASS",
+      "detail": "12.3.0: PASS"
+    },
+    {
+      "check": "Import albumentations",
+      "status": "PASS",
+      "detail": "2.0.8: PASS"
+    },
+    {
+      "check": "Import scipy",
+      "status": "PASS",
+      "detail": "1.18.0: PASS"
+    },
+    {
+      "check": "Import scikit-learn",
+      "status": "PASS",
+      "detail": "1.9.0: PASS"
+    },
+    {
+      "check": "Import PyYAML",
+      "status": "PASS",
+      "detail": "6.0.3: PASS"
+    },
+    {
+      "check": "Import tqdm",
+      "status": "PASS",
+      "detail": "4.68.2: PASS"
+    },
+    {
+      "check": "Import matplotlib",
+      "status": "PASS",
+      "detail": "3.11.0: PASS"
+    },
+    {
+      "check": "Import seaborn",
+      "status": "PASS",
+      "detail": "0.13.2: PASS"
+    },
+    {
+      "check": "Import jupyterlab",
+      "status": "PASS",
+      "detail": "4.5.9: PASS"
+    },
+    {
+      "check": "Import ipykernel",
+      "status": "PASS",
+      "detail": "6.31.0: PASS"
+    },
+    {
+      "check": "Import psutil",
+      "status": "PASS",
+      "detail": "7.2.2: PASS"
+    },
+    {
+      "check": "configs/experiment.yaml",
+      "status": "PASS",
+      "detail": "Repository file"
+    },
+    {
+      "check": "configs/degradation.yaml",
+      "status": "PASS",
+      "detail": "Repository file"
+    },
+    {
+      "check": "requirements.txt",
+      "status": "PASS",
+      "detail": "Repository file"
+    },
+    {
+      "check": "docs/experimental_protocol.md",
+      "status": "PASS",
+      "detail": "Repository file"
+    },
+    {
+      "check": "docs/environment_specifications.md",
+      "status": "PASS",
+      "detail": "Repository file"
+    },
+    {
+      "check": "Raw images/train",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw labels/train",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw images/val",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw labels/val",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw images/test",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw labels/test",
+      "status": "PASS",
+      "detail": "Directory only; audit in notebook 02"
+    },
+    {
+      "check": "Raw data.yaml",
+      "status": "PASS",
+      "detail": "Dataset metadata presence only"
+    },
+    {
+      "check": "six classes",
+      "status": "PASS",
+      "detail": "Manuscript Sections 2.3 / 3.1"
+    },
+    {
+      "check": "ResNet34",
+      "status": "PASS",
+      "detail": "Manuscript Sections 2.3 / 3.1"
+    },
+    {
+      "check": "E1–E4",
+      "status": "PASS",
+      "detail": "Manuscript Sections 2.3 / 3.1"
+    },
+    {
+      "check": "T0–T4",
+      "status": "PASS",
+      "detail": "Manuscript Sections 2.3 / 3.1"
+    },
+    {
+      "check": "Protocol configuration",
+      "status": "PENDING",
+      "detail": "Draft values remain"
+    },
+    {
+      "check": "Model smoke",
+      "status": "PENDING",
+      "detail": "NOT_RUN"
+    }
+  ],
+  "environment_status": "BLOCKED",
+  "pilot_status": "NOT_RUN",
+  "training_precision_planned": "FP16 mixed precision (pending pilot)"
+}
