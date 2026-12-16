@@ -32,3 +32,7 @@ Use each run's completion.json, history.jsonl and best.pt hash as the source of 
 | `E2-seed42-56f788073f61` | Pilot | 42 | 4 / 4 | 1 | 0.0160 |
 
 The pilot metrics come from a small validation subset. They establish that the training and checkpoint path works at the configured resolution and batch size. They do not establish which arm is better. E3/E4 matched pilots, team approvals and main runs are pending.
+
+## Mixed-device workflow
+
+Farros requested E3/E4 CPU FP32 without a new lock and unchanged CUDA FP16 E1/E2 runs. The revised checkout verifies and records provenance separately for CPU and CUDA. Confirm the actual devices, software and precision in the manuscript before reporting. No CPU main results are recorded here.

@@ -1,6 +1,8 @@
 # Experimental protocol
 
-**Status:** Proposed implementation of manuscript Chapters 1–3. Team review and matched pilots are pending.
+**Status:** Proposed mixed-device revision. Farros requested a direct CPU workflow without a new lock. This revision records both training snapshots and software environments explicitly.
+
+Manuscript §3.5 and Table 11 currently describe matching FP16 AMP on both training systems. This proposal assigns E1/E2 to CUDA FP16 AMP and E3/E4 to CPU FP32, with a common CUDA evaluation machine. Update §3.5 and Table 11 before reporting the mixed results. Architecture comparisons are comparisons between full configurations because the training backend and precision vary with architecture. Within each pair, augmentation remains the only training intervention.
 
 This study compares U-Net and DeepLabV3+ on the official PDD2026 Version 2 split. Within each architecture, the sole training intervention is degradation-based augmentation. Report clean and corrupted scores together so a low robustness drop cannot hide uniformly weak segmentation. The study does not estimate the individual contribution of each training transform.
 
@@ -23,9 +25,9 @@ Notebook 02 saves the validated raw inventory and file hashes under data/splits.
 
 ## Training and pilot
 
-Use ResNet34 with ImageNet weights, RGB ImageNet normalization, and six output logits. The experiment YAML records the manuscript's AdamW schedule, loss weights, CUDA FP16 AMP, batch size and seed list. For a given seed, each arm uses the same epoch shuffle. Use a separate deterministic RNG for augmentation across image, seed and epoch. Stop on deterministic kernel errors and report them before changing the shared setting.
+Use ResNet34 with ImageNet weights, RGB ImageNet normalization, and six output logits. The experiment YAML records the manuscript's AdamW schedule, loss weights, per-experiment training device and precision, batch size and seed list. For a given seed, each arm uses the same epoch shuffle. Use a separate deterministic RNG for augmentation across image, seed and epoch. Stop on deterministic kernel errors and report them before changing the shared setting.
 
-The pilot uses seed 42, one short pass of four training batches and four clean-validation batches. This is a proposed resource and pipeline check. It keeps the main resolution and batch size. Run all four arms with matching software. Preserve pilot artifacts separately. A full main run uses 50 epochs and one of seeds 42, 43 or 44. Retain the earliest checkpoint at the highest clean-validation foreground mIoU. Nothing from the test split guides model or setting decisions.
+The pilot uses seed 42, one short pass of four training batches and four clean-validation batches. This is a proposed resource and pipeline check. It keeps the main resolution and batch size. Run E1/E2 on CUDA and E3/E4 on a CPU-only PyTorch build. Record the actual software on both machines. All runs within each pair must have identical software signatures. Preserve pilot artifacts separately. A full main run uses 50 epochs and one of seeds 42, 43 or 44. Retain the earliest checkpoint at the highest clean-validation foreground mIoU. Nothing from the test split guides model or setting decisions.
 
 ## Image degradation
 
@@ -45,9 +47,9 @@ The proposed fixed test seed is 2026, independent of training seeds. Use a SHA-2
 
 Use the two §3.2 loss terms with weight 0.5 each. CE computes the manuscript's log(p + epsilon) stably. Soft Dice averages all six classes over the batch pixels. Apply argmax to obtain discrete predictions. Accumulate true-label by predicted-label confusion counts across the whole split. Compute per-class intersection-over-union and Dice with epsilon in the denominator as written. Average IoU across IDs 1–5 for the foreground score. Report signed clean minus corrupt mIoU in percentage points. Report mean and sample standard deviation across the three runs. Keep per-seed results and the matching checkpoint, manifest and environment fingerprints. Use one common machine for evaluation. Document differences in the training hardware without drawing speed comparisons across machines.
 
-## Freeze and record decisions
+## Record and verify run provenance
 
-The protocol snapshot binds the two YAML files, notebook 01 sources, this protocol and the processed manifest. After four matched pilots, obtain real written approval from Farros, Rofa, Surya and Okta for the same snapshot. Notebook 04 checks the run artifacts and creates the lock once. Main training requires the current snapshot and matching software. Keep the lock, pilot evidence and run metadata. If a setting changes, record the resolution and obtain new approval after the affected pilots have been rerun.
+Farros’s CUDA branch keeps its existing lock. The CPU checkout uses an explicit reference to those CUDA fingerprints and validates the processed dataset, corruption settings and shared hyperparameters before training or evaluation. CPU results keep their own snapshot and environment signatures. Notebook 07 checks the original checkpoint and history hashes for every branch, then uses the same evaluation device and frozen PNGs for all runs. The CPU path does not write a replacement protocol lock or approval record.
 
 Manuscript items for documented resolution before main training:
 

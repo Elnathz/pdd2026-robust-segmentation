@@ -1,42 +1,12 @@
-# Environment specifications
+# Mixed training handoff
 
-**Status:** Shared training host audited on 2026-12-16. The full-resolution DeepLabV3+ pilots and protocol lock are pending.
+Farros continues E1/E2 on CUDA with FP16 AMP. Rofa trains E3/E4 on CPU with FP32. The CPU checkout runs without creating a new lock. The original CUDA lock and results stay in Farros’s checkout. The compatibility reference records the existing CUDA fingerprints and training settings without copying approval messages.
 
-Both architectures use Farros's laptop as the CUDA training host. The mode in notebook 00 is SHARED. Experiment ownership comes from the experiment YAML.
+## Run on Rofa’s laptop
 
-| Runs | Architecture | PIC | Training device |
-|---|---|---|---|
-| E1 and E2 | U-Net | Farros | Shared host |
-| E3 and E4 | DeepLabV3+ | Rofa | Shared host |
+1. Apply the handoff patch to a clean copy of the specified base commit. Prepare a CPU-only PyTorch kernel with the notebook dependencies, including Torchvision and Segmentation Models PyTorch. Run notebooks 00 through 04. Use B mode in 00.
+2. Transfer the official raw release, Farros’s data/splits audit JSON, and the exact data/processed/pdd2026-v2 build. Preserve paths and bytes. Notebook 04 rejects a different manifest, even if derived from the same release. The raw release is used for the audit in notebook 02.
+3. Run All in notebook 06. By default it trains E3 and E4, sequentially, for each of 42, 43, and 44. Each run uses 50 epochs, resolution 1024 × 1024, and batch 4. Keep the same CPU kernel across runs. An initial ImageNet download may be required. CPU training speed and peak RAM on Rofa’s laptop have not been measured.
+4. Copy the completed E1/E2 run folders, with their original checkpoint, history, and metadata, to the corresponding experiments directory. Run 07 after all 12 runs exist. It prepares T0–T4 and scores all models on this same machine. Its evaluation can use CPU, though it may take longer. Run 08 to export and view results. Run 09 for a status view anytime.
 
-## Shared training host
-
-| Specification | Measured value |
-|---|---|
-| Device | LENOVO 83F0 |
-| CPU | Intel(R) Core(TM) Ultra 7 255HX |
-| System memory | 31.43 GiB |
-| Operating system reported by Python | Windows-10-10.0.26300-SP0 |
-| GPU | NVIDIA GeForce RTX 5060 Laptop GPU |
-| GPU memory | 7.93 GiB |
-| NVIDIA driver | 621.40 |
-| Training kernel | pdd2026 |
-| Python | 3.11.17 |
-| PyTorch | 2.11.0+cu128 |
-| Torchvision | 0.26.0+cu128 |
-| CUDA runtime | 12.8 |
-| cuDNN | 91900 |
-| Segmentation Models PyTorch | 0.6.0 |
-| OpenCV | 5.1.0.95 |
-| NumPy | 2.4.6 |
-| Albumentations | 2.0.8 |
-
-CUDA FP32 and FP16 smoke tests passed. U-Net and DeepLabV3+ each produced finite logits of shape (2, 6, 128, 128) in separate synthetic CUDA forward passes without pretrained weights. The environment audit does not test full-resolution DeepLabV3+ training memory. Use the matched E3/E4 pilots to verify batch size 4 at 1024 × 1024.
-
-## Historical workstation records
-
-The earlier local reports for separate workstations remain archived under outputs/environment. Rofa's CPU laptop report records PyTorch 2.14.1+cpu and unavailable CUDA. Rofa retains responsibility for E3 and E4 on the shared host.
-
-## Manuscript and central evaluation
-
-Report one measured training device in Table 11 and retain the separate experiment PICs. Reconcile the manuscript and protocol wording about the proposed two training devices before the protocol is locked. Record the central evaluation environment when running notebook 07. Pin the environment versions after team verification.
+Report differences in hardware, precision, and software versions in the manuscript. Within E1/E2 and E3/E4, keep each pair’s environment identical. Interpret E1–E4 as complete configuration comparisons because architecture, hardware, and precision vary together.

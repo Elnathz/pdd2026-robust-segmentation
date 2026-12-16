@@ -67,21 +67,29 @@ governance:
   approvers: [Farros, Rofa, Surya, Okta]
 experiments:
   E1:
+    device: cuda
+    precision: amp_fp16
     architecture: U-Net
     augmentation: none
     pic: Farros
     output_dir: experiments/E1
   E2:
+    device: cuda
+    precision: amp_fp16
     architecture: U-Net
     augmentation: combined_degradation
     pic: Farros
     output_dir: experiments/E2
   E3:
+    device: cpu
+    precision: fp32
     architecture: DeepLabV3+
     augmentation: none
     pic: Rofa
     output_dir: experiments/E3
   E4:
+    device: cpu
+    precision: fp32
     architecture: DeepLabV3+
     augmentation: combined_degradation
     pic: Rofa
