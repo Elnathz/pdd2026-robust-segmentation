@@ -1,56 +1,57 @@
-# Experimental Protocol
+# Experimental protocol
 
-**Status:** Placeholder — Initial Setup
+**Status:** Proposed implementation of manuscript Chapters 1–3. Team review and matched pilots are pending.
 
-## 1. Study Title and Objective
+This study compares U-Net and DeepLabV3+ on the official PDD2026 Version 2 split. Within each architecture, the sole training intervention is degradation-based augmentation. Report clean and corrupted scores together so a low robustness drop cannot hide uniformly weak segmentation. The study does not estimate the individual contribution of each training transform.
 
-**Title:** Evaluating Combined Degradation-Based Image Augmentation for Robust Pavement-Deformation Semantic Segmentation with U-Net and DeepLabV3+ on PDD2026
+| ID | Architecture | Training RGB | Owner |
+|---|---|---|---|
+| E1 | U-Net | Clean | Farros |
+| E2 | U-Net | Online degradation | Farros |
+| E3 | DeepLabV3+ | Clean | Rofa |
+| E4 | DeepLabV3+ | Online degradation | Rofa |
 
-> _Placeholder: Document research questions, hypotheses, and controlled empirical evaluation scope._
+## Dataset and masks
 
-## 2. Controlled Experimental Matrix
+Use the published 4,450/1,282/600 train/validation/test split at 1024 × 1024. PDD2026 [22,37] provides five deformation categories. Validate the literal local data.yaml and match each image with its YOLO polygon TXT. Train, validation and test pipeline use integer masks with Background 0, Depression 1, Rutting 2, Upheaval 3, Pothole 4 and Patching 5. Keep raw RGB bytes unchanged in the processed copy.
 
-| ID | Architecture | Encoder | Augmentation | PIC |
-|---|---|---|---|---|
-| E1 | U-Net | ResNet34 | None | Farros |
-| E2 | U-Net | ResNet34 | Combined degradation | Farros |
-| E3 | DeepLabV3+ | ResNet34 | None | Rofa |
-| E4 | DeepLabV3+ | ResNet34 | Combined degradation | Rofa |
+Proposed implementation decisions: multiply normalized XY by width minus one and height minus one, round to nearest integer with NumPy ties to even and fill the resulting OpenCV contours. Reject unreadable images, invalid IDs and coordinates, degenerate contours and missing or empty labels. When classes overlap, paint larger rounded contours first. A smaller contour wins and the lower semantic ID wins ties. Record overlap pixels in the manifest. This rule preserves smaller annotations in mixed regions but can change class-area counts. The team must review it with actual overlap examples before locking. The official image-level split can contain images from the same route or session. Checksums only identify exact file matches.
 
-## 3. Shared Controls and Invariants
+The local release audit found 103 SHA-256 groups with identical image files across official partitions: 76 train/validation, 20 train/test and 7 validation/test. In particular, 20 of 600 test images are byte-identical to an image in training. Preserve the published split for comparability. Record this limitation before freezing the protocol, disclose it with the results, and avoid describing the split as image-independent. The audit does not measure near-duplicates or route-level dependence.
 
-All configurations (E1–E4) MUST share identical:
-- Dataset partition (train / validation / test split)
-- Preprocessing and YOLO-polygon-to-mask conversion rules
-- Input normalisation and resizing strategy
-- Encoder backbone (ResNet34)
-- Combined loss formulation and weighting
-- Optimiser, learning rate schedule, batch size, and epoch budget
-- Random seed protocol across independent runs
-- Checkpoint selection criterion and evaluation metrics
+Notebook 02 saves the validated raw inventory and file hashes under data/splits. Notebook 03 verifies those hashes, builds or verifies masks, and records the audit hash in its processed manifest. Notebook 04 previews a training sample from that manifest. Notebook 05 uses the same manifest for pilots. The processed manifest is the handoff artifact needed on both training machines.
 
-> _Placeholder: Record finalised shared rules after pilot runs and team alignment._
+## Training and pilot
 
-## 4. Training-Time Augmentation Protocol
+Use ResNet34 with ImageNet weights, RGB ImageNet normalization, and six output logits. The experiment YAML records the manuscript's AdamW schedule, loss weights, CUDA FP16 AMP, batch size and seed list. For a given seed, each arm uses the same epoch shuffle. Use a separate deterministic RNG for augmentation across image, seed and epoch. Stop on deterministic kernel errors and report them before changing the shared setting.
 
-> _Placeholder: Specify exact degradation operations, probabilities, parameter ranges, and transformation order for E2 and E4 (linked to `configs/degradation.yaml`)._
+The pilot uses seed 42, one short pass of four training batches and four clean-validation batches. This is a proposed resource and pipeline check. It keeps the main resolution and batch size. Run all four arms with matching software. Preserve pilot artifacts separately. A full main run uses 50 epochs and one of seeds 42, 43 or 44. Retain the earliest checkpoint at the highest clean-validation foreground mIoU. Nothing from the test split guides model or setting decisions.
 
-## 5. Test-Time Corruption Protocol
+## Image degradation
 
-| ID | Condition | Description |
-|---|---|---|
-| T0 | Clean Baseline | Original uncorrupted test images |
-| T1 | Gaussian Noise | Deterministic additive Gaussian noise |
-| T2 | Gaussian Blur | Deterministic Gaussian blur |
-| T3 | Brightness/Contrast | Deterministic brightness/contrast adjustment |
-| T4 | Combined Corruption | Deterministic combined degradation |
+Image corruption rationale in the manuscript comes from [9,23,25,34]. YAML gives the study-specific strengths. Work on RGB float intensities in [0,1]. E2/E4 independently sample brightness/contrast, blur and noise with probability 0.5 each, in that order, clipping after each operation. Brightness/contrast is centered at 0.5. Blur uses OpenCV reflect-101 boundaries. The masks are untouched.
 
-> _Placeholder: Specify fixed corruption seed, severity parameters, and validation checks to ensure all models are evaluated on identical corrupted test files._
+| Test | Image condition |
+|---|---|
+| T0 | Original RGB pixels |
+| T1 | Gaussian noise with mean 0 and std 0.04 |
+| T2 | Gaussian blur, 13 × 13 kernel, sigma 1.5 |
+| T3 | Brightness offset ±0.12 with contrast 0.8 or 1.2 |
+| T4 | Same brightness/contrast, blur and noise realizations in that order |
 
-## 6. Evaluation Metrics and Statistical Reporting
+The proposed fixed test seed is 2026, independent of training seeds. Use a SHA-256-derived RNG key from the seed and test image ID. Draw brightness sign and contrast independently for each image from the two specified possibilities. Reuse both selections in T3/T4 and reuse the exact noise field in T1/T4. Quantize once to 8-bit PNG. The central evaluation operator uses the same frozen files and masks for every run.
 
-> _Placeholder: Define exact equations and aggregation rules for Class-Wise IoU, Foreground mIoU, Dice Score, Robustness Drop, Confusion Matrix, and multi-run Mean ± SD reporting._
+## Loss, selection and reporting
 
-## 7. Governance and Change Control
+Use the two §3.2 loss terms with weight 0.5 each. CE computes the manuscript's log(p + epsilon) stably. Soft Dice averages all six classes over the batch pixels. Apply argmax to obtain discrete predictions. Accumulate true-label by predicted-label confusion counts across the whole split. Compute per-class intersection-over-union and Dice with epsilon in the denominator as written. Average IoU across IDs 1–5 for the foreground score. Report signed clean minus corrupt mIoU in percentage points. Report mean and sample standard deviation across the three runs. Keep per-seed results and the matching checkpoint, manifest and environment fingerprints. Use one common machine for evaluation. Document differences in the training hardware without drawing speed comparisons across machines.
 
-> _Placeholder: Define rules for modifying `configs/experiment.yaml`, `configs/degradation.yaml`, and `notebooks/01_shared_functions.ipynb` before and after protocol freeze._
+## Freeze and record decisions
+
+The protocol snapshot binds the two YAML files, notebook 01 sources, this protocol and the processed manifest. After four matched pilots, obtain real written approval from Farros, Rofa, Surya and Okta for the same snapshot. Notebook 04 checks the run artifacts and creates the lock once. Main training requires the current snapshot and matching software. Keep the lock, pilot evidence and run metadata. If a setting changes, record the resolution and obtain new approval after the affected pilots have been rerun.
+
+Manuscript items for documented resolution before main training:
+
+- Table 8 ends at Pothole. Section 3.3 and local data.yaml both give Patching as YOLO ID 4 and semantic ID 5.
+- Chapters 1–3 sometimes say “absolute mIoU drop”. Equation 8 defines the signed difference and AGENTS.md requires the signed value in percentage points. The implementation follows Equation 8.
+- Section 3.2 gives both the claimed combined-loss equation and IoU as Equation 5. Table 9 supplies equal weights. Section 2.2 uses local citation numbers [1–4] for Kamann and Rother, Liu, Li and Tran; the reference list uses [34], [9], [25] and [23].
+- Rounding, overlap precedence, blur border behavior, the test seed and the pilot budget are implementation proposals. Record acceptance or revised choices before freezing the snapshot.

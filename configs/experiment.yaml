@@ -1,120 +1,88 @@
-# ==============================================================================
-# Experiment Configuration — PDD2026 Robust Segmentation
-# ==============================================================================
-# Status: PLACEHOLDER (Initial Setup)
-#
-# Purpose:
-# Central configuration file shared across U-Net and DeepLabV3+ experiments
-# (E1–E4) to guarantee identical dataset partitions, preprocessing, loss
-# formulation, training protocol, and evaluation metrics.
-#
-# Note:
-# Do NOT lock in final hyperparameter values until the experimental protocol
-# and pilot training runs are completed and documented.
-# ==============================================================================
-
+# Proposed from manuscript §§3.2–3.5. Review after matching pilots.
 project:
-  name: "pdd2026-robust-segmentation"
-  dataset_name: "PDD2026 Version 2"
-  dataset_reference: "https://data.mendeley.com/datasets/fgtjn9kjkd/2"
-
-# ------------------------------------------------------------------------------
-# Dataset Paths
-# ------------------------------------------------------------------------------
+  name: pdd2026-robust-segmentation
+  dataset_name: PDD2026 Version 2
+  dataset_reference: https://data.mendeley.com/datasets/fgtjn9kjkd/2
 paths:
-  # Local raw PDD2026 Version 2 dataset directory (ignored by Git)
-  raw_dataset_dir: "data/raw/FinalDataset_1024"
-  processed_dataset_dir: "data/processed"
-  splits_dir: "data/splits"
-  corrupted_test_dir: "data/corrupted_test"
-  experiments_dir: "experiments"
-  outputs_dir: "outputs"
-
-# ------------------------------------------------------------------------------
-# Input Resolution and Semantic Classes
-# ------------------------------------------------------------------------------
+  raw_dataset_dir: data/raw/FinalDataset_1024
+  processed_dataset_dir: data/processed
+  splits_dir: data/splits
+  corrupted_test_dir: data/corrupted_test
+  experiments_dir: experiments
+  outputs_dir: outputs
 data:
-  original_resolution: [1024, 1024]  # Fixed PDD2026 V2 source image size (H, W)
-  input_resolution: null             # TBD: model input resolution [H, W] after pilot check
-  num_foreground_classes: 5          # Depression, Rutting, Upheaval, Pothole, Patching
-  num_classes: 6                     # 5 foreground classes + Background (ID 0)
+  build_id: pdd2026-v2
+  original_resolution: [1024, 1024]
+  input_resolution: [1024, 1024]
+  split_counts: {train: 4450, val: 1282, test: 600}
+  num_foreground_classes: 5
+  num_classes: 6
   class_mapping:
-    0: "Background"
-    1: "Depression"
-    2: "Rutting"
-    3: "Upheaval"
-    4: "Pothole"
-    5: "Patching"
-
-# ------------------------------------------------------------------------------
-# Model and Encoder Configuration
-# ------------------------------------------------------------------------------
+    0: Background
+    1: Depression
+    2: Rutting
+    3: Upheaval
+    4: Pothole
+    5: Patching
+  normalization:
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  # Provisional dataset decisions for team review.
+  missing_or_empty_label: error
+  cross_class_overlap: smallest_area_wins
 model:
-  encoder_name: "resnet34"           # Shared encoder across U-Net and DeepLabV3+
-  pretrained_weights: null           # TBD: e.g., imagenet (to be confirmed in protocol)
-  in_channels: 3                     # RGB input
-
-# ------------------------------------------------------------------------------
-# Optimisation and Training Hyperparameters
-# ------------------------------------------------------------------------------
+  encoder_name: resnet34
+  pretrained_weights: imagenet
+  in_channels: 3
 training:
-  optimiser: null                    # TBD: optimiser name
-  learning_rate: null                # TBD: initial learning rate
-  weight_decay: null                 # TBD: L2 weight decay
-  batch_size: null                   # TBD: shared batch size across devices
-  num_epochs: null                   # TBD: total training epochs
-  training_precision: null           # TBD: fp32 / amp (fp16 / bf16)
-
-# ------------------------------------------------------------------------------
-# Loss Function Weighting
-# ------------------------------------------------------------------------------
+  optimiser: AdamW
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  betas: [0.9, 0.999]
+  epsilon: 0.00000001
+  batch_size: 4
+  num_epochs: 50
+  training_precision: amp_fp16
 loss:
-  formulation: null                  # TBD: combined segmentation loss formulation
-  loss_weighting: null               # TBD: relative weights for loss terms
-
-# ------------------------------------------------------------------------------
-# Learning Rate Scheduler
-# ------------------------------------------------------------------------------
+  ce: 0.5
+  dice: 0.5
+  epsilon: 0.0000001
 scheduler:
-  name: null                         # TBD: scheduler type
-  params: {}                         # TBD: scheduler parameters
-
-# ------------------------------------------------------------------------------
-# Reproducibility and Independent Runs
-# ------------------------------------------------------------------------------
+  name: CosineAnnealingLR
+  params: {T_max: 50, eta_min: 0.000001}
 reproducibility:
-  random_seeds: []                   # TBD: list of fixed seeds for independent runs
-  deterministic: null                # TBD: deterministic cuDNN settings
-
-# ------------------------------------------------------------------------------
-# Checkpoint Selection
-# ------------------------------------------------------------------------------
+  random_seeds: [42, 43, 44]
+  deterministic: true
 checkpointing:
-  monitor_metric: null               # TBD: validation metric used to select best checkpoint
-  mode: null                         # TBD: "max" or "min"
-  save_best_only: null               # TBD: true / false
-
-# ------------------------------------------------------------------------------
-# Experiment Identifiers
-# ------------------------------------------------------------------------------
+  monitor_metric: clean_val_foreground_miou
+  mode: max
+  tie_break: earliest
+  save_best_only: true
+pilot:
+  seed: 42
+  epochs: 1
+  train_batches: 4
+  validation_batches: 4
+governance:
+  approvers: [Farros, Rofa, Surya, Okta]
 experiments:
   E1:
-    architecture: "U-Net"
-    augmentation: "none"
-    pic: "Farros"
-    output_dir: "experiments/E1"
+    architecture: U-Net
+    augmentation: none
+    pic: Farros
+    output_dir: experiments/E1
   E2:
-    architecture: "U-Net"
-    augmentation: "combined_degradation"
-    pic: "Farros"
-    output_dir: "experiments/E2"
+    architecture: U-Net
+    augmentation: combined_degradation
+    pic: Farros
+    output_dir: experiments/E2
   E3:
-    architecture: "DeepLabV3+"
-    augmentation: "none"
-    pic: "Rofa"
-    output_dir: "experiments/E3"
+    architecture: DeepLabV3+
+    augmentation: none
+    pic: Rofa
+    output_dir: experiments/E3
   E4:
-    architecture: "DeepLabV3+"
-    augmentation: "combined_degradation"
-    pic: "Rofa"
-    output_dir: "experiments/E4"
+    architecture: DeepLabV3+
+    augmentation: combined_degradation
+    pic: Rofa
+    output_dir: experiments/E4
