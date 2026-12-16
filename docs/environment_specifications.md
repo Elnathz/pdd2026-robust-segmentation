@@ -1,47 +1,42 @@
-# Environment Specifications
+# Environment specifications
 
-**Status:** Placeholder — Initial Setup
+**Status:** Shared training host audited on 2026-12-16. The full-resolution DeepLabV3+ pilots and protocol lock are pending.
 
-> _Populate this document after running `notebooks/00_environment_check.ipynb` on each research workstation and the shared evaluation environment._
+Both architectures use Farros's laptop as the CUDA training host. The mode in notebook 00 is SHARED. Experiment ownership comes from the experiment YAML.
 
-## 1. Workstation A — Farros (PIC: E1, E2 — U-Net)
+| Runs | Architecture | PIC | Training device |
+|---|---|---|---|
+| E1 and E2 | U-Net | Farros | Shared host |
+| E3 and E4 | DeepLabV3+ | Rofa | Shared host |
 
-### Hardware Specifications
-- **OS:** _TBD_
-- **CPU:** _TBD_
-- **RAM:** _TBD_
-- **GPU:** _TBD_
-- **VRAM:** _TBD_
-- **Storage:** _TBD_
+## Shared training host
 
-### Software Specifications
-- **Python Version:** _TBD_
-- **PyTorch Version:** _TBD_
-- **CUDA / cuDNN Version:** _TBD_
-- **NVIDIA Driver Version:** _TBD_
-- **Virtual Environment / Manager:** _TBD_
+| Specification | Measured value |
+|---|---|
+| Device | LENOVO 83F0 |
+| CPU | Intel(R) Core(TM) Ultra 7 255HX |
+| System memory | 31.43 GiB |
+| Operating system reported by Python | Windows-10-10.0.26300-SP0 |
+| GPU | NVIDIA GeForce RTX 5060 Laptop GPU |
+| GPU memory | 7.93 GiB |
+| NVIDIA driver | 621.40 |
+| Training kernel | pdd2026 |
+| Python | 3.11.17 |
+| PyTorch | 2.11.0+cu128 |
+| Torchvision | 0.26.0+cu128 |
+| CUDA runtime | 12.8 |
+| cuDNN | 91900 |
+| Segmentation Models PyTorch | 0.6.0 |
+| OpenCV | 5.1.0.95 |
+| NumPy | 2.4.6 |
+| Albumentations | 2.0.8 |
 
-## 2. Workstation B — Rofa (PIC: E3, E4 — DeepLabV3+)
+CUDA FP32 and FP16 smoke tests passed. U-Net and DeepLabV3+ each produced finite logits of shape (2, 6, 128, 128) in separate synthetic CUDA forward passes without pretrained weights. The environment audit does not test full-resolution DeepLabV3+ training memory. Use the matched E3/E4 pilots to verify batch size 4 at 1024 × 1024.
 
-### Hardware Specifications
-- **OS:** _TBD_
-- **CPU:** _TBD_
-- **RAM:** _TBD_
-- **GPU:** _TBD_
-- **VRAM:** _TBD_
-- **Storage:** _TBD_
+## Historical workstation records
 
-### Software Specifications
-- **Python Version:** _TBD_
-- **PyTorch Version:** _TBD_
-- **CUDA / cuDNN Version:** _TBD_
-- **NVIDIA Driver Version:** _TBD_
-- **Virtual Environment / Manager:** _TBD_
+The earlier local reports for separate workstations remain archived under outputs/environment. Rofa's CPU laptop report records PyTorch 2.14.1+cpu and unavailable CUDA. Rofa retains responsibility for E3 and E4 on the shared host.
 
-## 3. Evaluation Environment
+## Manuscript and central evaluation
 
-> _Placeholder: Document which environment executes `notebooks/07_model_evaluation.ipynb` and `notebooks/08_results_analysis.ipynb`, and confirm package parity across workstations._
-
-## 4. Package Version Alignment
-
-> _Placeholder: Record final pinned versions in `requirements.txt` once both workstations pass environment verification._
+Report one measured training device in Table 11 and retain the separate experiment PICs. Reconcile the manuscript and protocol wording about the proposed two training devices before the protocol is locked. Record the central evaluation environment when running notebook 07. Pin the environment versions after team verification.
