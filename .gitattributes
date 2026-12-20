@@ -1,0 +1,5 @@
+/configs/experiment.yaml text eol=crlf
+/configs/degradation.yaml text eol=crlf
+/docs/experimental_protocol.md text eol=crlf
+/configs/cuda_run_reference.json text eol=crlf
+/configs/deeplab_training.yaml text eol=lf

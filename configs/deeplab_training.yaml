@@ -1,0 +1,7 @@
+# Additions to the locked experiment configuration for DeepLabV3+.
+early_stopping:
+  experiments: [E3, E4]
+  patience: 10
+experiments:
+  E3: {device: cuda, precision: amp_fp16}
+  E4: {device: cuda, precision: amp_fp16}
