@@ -1,99 +1,32 @@
-# ==============================================================================
-# Degradation and Corruption Configuration — PDD2026 Robust Segmentation
-# ==============================================================================
-# Status: PLACEHOLDER (Initial Setup)
-#
-# Purpose:
-# Central configuration file defining:
-# 1. Training-time combined degradation-based image augmentation (used in E2 & E4).
-# 2. Deterministic test-time corruption conditions (T0–T4) for robustness
-#    evaluation across all trained models (E1–E4).
-#
-# Note:
-# Do NOT lock in final degradation strengths or probabilities until the
-# experimental protocol and pilot experiments are finalised.
-# ==============================================================================
-
-# ------------------------------------------------------------------------------
-# Training-Time Combined Degradation Augmentation (E2 and E4)
-# ------------------------------------------------------------------------------
+# Proposed from manuscript §3.5 Table 10. Values apply to RGB in [0, 1].
 training_augmentation:
-  enabled_for_experiments: ["E2", "E4"]
-
-  # Transformation order applied during training-time augmentation
-  transformation_order: []           # TBD: ordered list of degradation operations
-
-  # Per-operation and overall application probabilities
+  enabled_for_experiments: [E2, E4]
+  transformation_order: [brightness_contrast, gaussian_blur, gaussian_noise]
   probabilities:
-    overall_apply_prob: null         # TBD
-    gaussian_noise_prob: null        # TBD
-    gaussian_blur_prob: null         # TBD
-    brightness_contrast_prob: null   # TBD
-
-  # Gaussian noise parameters
-  gaussian_noise:
-    mean: null                       # TBD
-    std_range: null                  # TBD: [min_std, max_std] or variance range
-
-  # Gaussian blur parameters
-  gaussian_blur:
-    kernel_size_range: null          # TBD: odd kernel sizes
-    sigma_range: null                # TBD: [min_sigma, max_sigma]
-
-  # Brightness and contrast adjustment parameters
-  brightness_contrast:
-    brightness_limit: null           # TBD
-    contrast_limit: null             # TBD
-
-# ------------------------------------------------------------------------------
-# Test-Time Deterministic Corruption Suite (T0–T4)
-# ------------------------------------------------------------------------------
+    brightness_contrast: 0.5
+    gaussian_blur: 0.5
+    gaussian_noise: 0.5
+  brightness_contrast: {offset_range: [-0.15, 0.15], contrast_range: [0.8, 1.2]}
+  gaussian_blur: {kernel_size: 13, sigma_range: [0.5, 2.0]}
+  gaussian_noise: {mean: 0.0, std_range: [0.01, 0.05]}
 test_corruption:
-  # Fixed random seed for reproducible test-set corruption generation
-  fixed_corruption_seed: null        # TBD: single fixed seed shared across all models
-
-  # Overall corruption severity level or parameter profile
-  corruption_severity: null          # TBD
-
-  # Transformation order for combined corruption (T4)
-  combined_transformation_order: []  # TBD
-
+  # Separate from the model seeds. Provisional reproducibility decision.
+  fixed_corruption_seed: 2026
+  build_id: pdd2026-v2-frozen
+  combined_transformation_order: [brightness_contrast, gaussian_blur, gaussian_noise]
   conditions:
     T0:
-      name: "Clean Baseline"
-      description: "Original uncorrupted test images"
-      output_dir: "data/corrupted_test/T0"
+      name: Clean
       params: {}
-
     T1:
-      name: "Gaussian Noise"
-      description: "Deterministic additive Gaussian noise corruption"
-      output_dir: "data/corrupted_test/T1"
-      params:
-        mean: null                   # TBD
-        std: null                    # TBD
-
+      name: Gaussian noise
+      params: {mean: 0.0, std: 0.04}
     T2:
-      name: "Gaussian Blur"
-      description: "Deterministic Gaussian blur corruption"
-      output_dir: "data/corrupted_test/T2"
-      params:
-        kernel_size: null            # TBD
-        sigma: null                  # TBD
-
+      name: Gaussian blur
+      params: {kernel_size: 13, sigma: 1.5}
     T3:
-      name: "Brightness/Contrast"
-      description: "Deterministic brightness and contrast shift corruption"
-      output_dir: "data/corrupted_test/T3"
-      params:
-        brightness_factor: null      # TBD
-        contrast_factor: null        # TBD
-
+      name: Brightness and contrast
+      params: {offsets: [-0.12, 0.12], contrasts: [0.8, 1.2]}
     T4:
-      name: "Combined Corruption"
-      description: "Deterministic combination of noise, blur, and brightness/contrast"
-      output_dir: "data/corrupted_test/T4"
-      params:
-        gaussian_noise: {}           # TBD
-        gaussian_blur: {}            # TBD
-        brightness_contrast: {}      # TBD
+      name: Combined
+      params: {}
