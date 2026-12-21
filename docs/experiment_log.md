@@ -31,4 +31,11 @@ Use each run's completion.json, history.jsonl and best.pt hash as the source of 
 | `E1-seed42-9eed962e2be8` | Pilot | 42 | 4 / 4 | 1 | 0.0181 |
 | `E2-seed42-56f788073f61` | Pilot | 42 | 4 / 4 | 1 | 0.0160 |
 
-The pilot metrics come from a small validation subset. They establish that the training and checkpoint path works at the configured resolution and batch size. They do not establish which arm is better. E3/E4 matched pilots, team approvals and main runs are pending.
+The pilot metrics come from a small validation subset. They establish that the training and checkpoint path works at the configured resolution and batch size. They do not establish which arm is better. At the time of these U-Net pilots on 2026-12-16, E3/E4 matched pilots, team approvals and main runs were pending.
+
+## Notebook functions and Chapter IV provenance
+
+Both training implementations now live in notebook 01. The four completed
+seed-42 runs and their evaluation still use the source fingerprints from
+Git commit 89ea423ef76f. The existing lock verifies those completed runs.
+New main training requires approval for the current notebook sources.
