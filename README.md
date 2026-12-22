@@ -46,10 +46,11 @@ data/raw/FinalDataset_1024/
 │   ├── train/
 │   ├── val/
 │   └── test/
-└── labels/
-    ├── train/
-    ├── val/
-    └── test/
+├── labels/
+│   ├── train/
+│   ├── val/
+│   └── test/
+└── data.yaml
 ```
 
 | YOLO polygon ID | Semantic PNG mask ID | Class |
@@ -126,7 +127,7 @@ See the [experiment log](docs/experiment_log.md) for the recorded workflow and t
 
 ## Reproduce or verify the archived results
 
-**Inspect the historical results.** Use the committed Markdown tables, CSV files, and figures linked above. The archived `evaluation.json` uses **schema 1**. The current result validator in notebook 08 expects **schema 2**, so the current notebook cannot regenerate this exact archive from the published JSON alone. Use the committed export for the historical numbers and the matching recorded code and data for historical regeneration.
+**Inspect the historical results.** Use the committed Markdown tables, CSV files, and figures linked above. The archived `evaluation.json` uses **schema 1**. The current result validator in notebook 08 expects **schema 2**, so the current notebook cannot regenerate this exact archive from the published JSON alone. Use the committed export for the historical numbers and the matching recorded code and data for historical regeneration. That workflow needs the original Git history, including the revision recorded in the training reference.
 
 **Check archive integrity.** From the repository root, run this Python 3 snippet to validate the chapter files, the linked evaluation JSON, and each published prediction mask against the recorded SHA-256 values. It uses only the standard library and reads the published files.
 
