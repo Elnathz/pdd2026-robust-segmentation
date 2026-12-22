@@ -127,7 +127,9 @@ See the [experiment log](docs/experiment_log.md) for the recorded workflow and t
 
 ## Reproduce or verify the archived results
 
-**Inspect the historical results.** Use the committed Markdown tables, CSV files, and figures linked above. The archived `evaluation.json` uses **schema 1**. The current result validator in notebook 08 expects **schema 2**, so the current notebook cannot regenerate this exact archive from the published JSON alone. Use the committed export for the historical numbers and the matching recorded code and data for historical regeneration. That workflow needs the original Git history, including the revision recorded in the training reference.
+**Inspect the historical results.** Use the committed Markdown tables, CSV files, and figures linked above. The archived evaluation JSON uses schema 2. It contains confusion counts, evaluated seeds, and evidence linking the scores to the selected runs and frozen test manifest.
+
+**Regenerate the report locally.** Use a Git clone with the original history, including the revision in the training reference. Restore the exact processed dataset, frozen test suite, checkpoint files, and histories that match the archived bundle. In notebook 08, point `EVALUATION_FILE` at `ROOT / "outputs/metrics/main-87aef9e25238/evaluation.json"` and leave historical run selection enabled. Set `EXPORT_CHAPTER = False` to display Tables 12–16 and Figures 2–7 without creating another export directory.
 
 **Check archive integrity.** From the repository root, run this Python 3 snippet to validate the chapter files, the linked evaluation JSON, and each published prediction mask against the recorded SHA-256 values. It uses only the standard library and reads the published files.
 
