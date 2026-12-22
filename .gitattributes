@@ -3,3 +3,7 @@
 /docs/experimental_protocol.md text eol=crlf
 /configs/cuda_run_reference.json text eol=crlf
 /configs/deeplab_training.yaml text eol=lf
+
+# Keep the seed-42 artifact hashes stable across Git checkouts.
+/outputs/chapter4-ffbf043412d4/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/outputs/metrics/main-87aef9e25238/** -text
