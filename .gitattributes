@@ -7,3 +7,4 @@
 # Keep the seed-42 artifact hashes stable across Git checkouts.
 /outputs/chapter4-ffbf043412d4/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 /outputs/metrics/main-87aef9e25238/** -text
+/outputs/chapter4-c75b6ac99b5a/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

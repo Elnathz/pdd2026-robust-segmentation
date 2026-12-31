@@ -1,0 +1,5 @@
+experiment,epochs_completed_count,epochs_completed_mean,epochs_completed_std,epoch_count,epoch_mean,epoch_std,train_loss_count,train_loss_mean,train_loss_std,clean_val_loss_count,clean_val_loss_mean,clean_val_loss_std,clean_val_fg_miou_pct_count,clean_val_fg_miou_pct_mean,clean_val_fg_miou_pct_std
+E1,1,50.0,,1,28.0,,1,0.1929352168169584,,1,0.6802935958280578,,1,39.336925476823815,
+E2,1,50.0,,1,28.0,,1,0.219849614125959,,1,0.6151948929204956,,1,41.05461774639562,
+E3,1,33.0,,1,23.0,,1,0.19770892929495051,,1,0.5894205227099045,,1,46.16791805013143,
+E4,1,50.0,,1,43.0,,1,0.18077693000770687,,1,0.616424604762177,,1,45.06641485987214,

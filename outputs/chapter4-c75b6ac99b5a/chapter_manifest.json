@@ -1,0 +1,98 @@
+{
+  "configured_seeds": [
+    42,
+    43,
+    44
+  ],
+  "evaluated_seeds": [
+    42
+  ],
+  "evaluation_sha256": "a30c30f39a5954861f9c078af4ccf6c6ec61846c621b965f6bdfb37b348d6e67",
+  "figures": {
+    "2": "Training and Validation Learning Curves",
+    "3": "Segmentation Performance Across Test Conditions",
+    "4": "Corruption-Specific Robustness Heatmap",
+    "5": "Augmentation Performance Gain",
+    "6": "Confusion Matrices",
+    "7": "Qualitative Comparison of Segmentation Predictions"
+  },
+  "files": {
+    "epoch_metrics.csv": "fd7ee0349a17e2e7d928088f4ea76a7534ced7e348a5425585541dfdaf87b8c3",
+    "fig_2.pdf": "cc944934ee92db0a461a5304bc14d7dd8dc139ac0d88d3c2e7750eb6aaf1b0db",
+    "fig_2.png": "6b276a55132c6779459beeca6a3a9f9d3193a93a573e18ea8deaf2f18bbf6411",
+    "fig_3.pdf": "28c5a13506e76261ad4225fe1b2574cc0786614b7abd110255e5b5b048affe8a",
+    "fig_3.png": "8dfec69c1e48d142a07aceaafd62ba11d43038036c7c57512b8b2e199c7481a0",
+    "fig_4.pdf": "a26cf17ad95192cf057c6762e088b5d5f6cb8ebba02007185655819b3aed30a2",
+    "fig_4.png": "b11b04f232cff509c4457f5e08be3090a96b7eed05550eef448de0b8cd5fc7d6",
+    "fig_5.pdf": "c6c4e8c8f19796b967c1011d76c8bc493d93831201d6551749ee16fd6fb63c85",
+    "fig_5.png": "b0de98f1c72586684972dfe224f40887a197d9f5cb14b01c2c03058d3af2a62b",
+    "fig_6.pdf": "dbc1613e47c1981e6c48709ae2a2723e4b2e8ae2affc1d2eab84a7260677ec9c",
+    "fig_6.png": "5cd1db5328e414ae3987eb400c8e9b133cd26961ebea0f175b536ce0d2390434",
+    "fig_7.pdf": "16f05e3093866006320a8649d5c436c2f28f7c1b002913b86fc6fd8dde099d85",
+    "fig_7.png": "099d50df0901298fe805fbf6e3e9070f1c294b6352a0f09ab580ac7f05b652c2",
+    "qualitative_case_observations.csv": "82285ddab643941da3a2230620b37d9b7b514f0a41f9842f438b681eb28a5ae9",
+    "seed_augmentation_effects.csv": "e7cb3f79632a68900c2e366de2a0d54c05ef1ffc318506c25b2bcd7b407d6a47",
+    "seed_drops.csv": "f0ab3e4d5f2853c202e31aee32b16f71e524f2ce14b75f58c3caad2672ff5015",
+    "selected_validation_runs.csv": "ff9b217942a03863882f87149732f9e180d565ceaa5fdf82118b0a44da31360b",
+    "table_12.csv": "216b41e6da32678e44d8ba16468228332adeaca7d9db1bf57f614344badfe695",
+    "table_12.md": "c54d6d04aefba2cbc58024021dbf2980c9f872738f459a2a9a470baec58ae53d",
+    "table_13.csv": "cda0130a3d9f38bdf1dad19e593b94eb26c6a19bf2e6835e41d6d0d7b9434b5d",
+    "table_13.md": "1bf69fe996d9a00c52a0358b28a065d6a15125f0bbe116c2c6a4b0b7a3f8c98b",
+    "table_14.csv": "d8c0b466cdc8f619a5962a0dad70b80c2e61f5422c4bb3268b8a49f82b37a8ab",
+    "table_14.md": "74fb98c230e64286465d687646ebff551c5fe3c8e8f251e5c465201b7cb297de",
+    "table_15.csv": "8333f21f89791fb5e20a3c4d791109696e3211720b7756b0ee335d406945b18a",
+    "table_15.md": "8f11f836203d77fae167791f3525d9900d62854bc5438c5e510863c22b9e283a",
+    "table_16.csv": "f854d2f1512c7e14166a27340ad4e149df2faf99f9005434414e28c47c8b15d1",
+    "table_16.md": "0368f35dfb0c9448d3ca590304e63c807ba5b19c2aa3984f2d59957e958cdb9b",
+    "test_seed_class_scores.csv": "9ffb74a2e1629ccaaf256679acaf82b4dce93c040b89436fd394d902872b54dd",
+    "test_seed_scores.csv": "de2209966b86472ab068ef158f8bf1fe8141740b85b03480730326f3189bdd05"
+  },
+  "fingerprints": {
+    "cuda_run_reference": "e2deb123617edda442e0b7c9b040f965646d2f84fd2d98d09aadb5d2d5762099",
+    "dataset_manifest": "d1085ef15eefa55855a800e2549497eee4834cff25b42485c431b69a8be723c9",
+    "deeplab_config": "b305629aec5b1d0ff35c945b78df057555d26603f65654fbfc4ed4b6bf6e0d02",
+    "deeplab_training_sources": "67cf54f04a88ea7da1c5f5dd59c9ea159dac1bb3c7ee1c91fbc2f1e25b7533d1",
+    "degradation_yaml": "eb6c7eda0abd8316349fecf5f4cd5b3d15fff667cf7321bfebca03ae21801282",
+    "experiment_yaml": "17751a95a4bffa84291b76a30d93180c7c312fa4a0c8c4b6a18adc82f115b7b1",
+    "protocol": "c2be5aafdc76e3bd6af28911e9c27c0fd75faab742c8328b71bd5a999533373b",
+    "shared_notebook_sources": "cf7d3ac2e6cb4830d3dfc43b89502be78b1588242c88b4173c35ea1366082473"
+  },
+  "run_ids": [
+    {
+      "checkpoint_sha256": "ca95b0801613a1fc5a24d12e781f01feb63f85c0b313f6911d16eba493dd5ce4",
+      "experiment": "E1",
+      "history_sha256": "9a59927f7b629a9a13e78819701d628d2055247f225d3a81b6523a410db39c93",
+      "run_id": "E1-seed42-8a40f980f8ec",
+      "seed": 42
+    },
+    {
+      "checkpoint_sha256": "1598eb58a886a485d39c8bd0256f3e5ce132d51148be4cfd7321775c54dcc3c9",
+      "experiment": "E2",
+      "history_sha256": "9bab055d3ed70e3ac1cdf597f97cda1cfd290cb82f17c4b4ab8ebb0760984053",
+      "run_id": "E2-seed42-52cd788f022f",
+      "seed": 42
+    },
+    {
+      "checkpoint_sha256": "2737c4ece2ea8c19dbdb54d29a048850e41c72fc795621bb4dfd83b5a029900e",
+      "experiment": "E3",
+      "history_sha256": "7ea000035f73970650f68239230ed103f8164cb2780b93e2f9fc6d0de61587c9",
+      "run_id": "E3-seed42-2ce71bb48fb3",
+      "seed": 42
+    },
+    {
+      "checkpoint_sha256": "88661241544fd62c2cf056408c24017ae19e3a88f5b0c1e17cf24493873299f5",
+      "experiment": "E4",
+      "history_sha256": "175a211a0eb10bd4c8deda06f2f2b40b5b076d6c4f9149a6a1ce94ee82570a4c",
+      "run_id": "E4-seed42-4d91110d978e",
+      "seed": 42
+    }
+  ],
+  "tables": {
+    "12": "Training and Validation Performance",
+    "13": "Comparative Segmentation Performance Across Test Conditions",
+    "14": "Foreground mIoU Drop Under Image Corruptions",
+    "15": "Effect of Combined Degradation-Based Augmentation",
+    "16": "Class-Wise IoU and Dice Scores"
+  },
+  "test_manifest_sha256": "84a4f52ffcde561fd0b62567d61ddbf7f4d6e817aff228e6bcab9ef73796d8a6"
+}
