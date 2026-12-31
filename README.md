@@ -2,7 +2,32 @@
 
 This research repository evaluates combined degradation-based training augmentation for pavement-deformation semantic segmentation on **PDD2026 Version 2**. It compares U-Net and DeepLabV3+ with a ResNet34 encoder initialized from ImageNet. The study measures segmentation on clean images and four controlled corruption conditions using the official dataset split.
 
-**Published experiment status:** Four completed configurations and central evaluation for **seed 42**. The protocol specifies training seeds 42, 43, and 44. Tables and figures in this repository therefore report one run per configuration.
+**Seed 42 is complete.** The central evaluation covers four trained models, each tested under five conditions on 600 images. Seeds **43 and 44** are configured but have not been evaluated in this archive. Every reported score represents one run per configuration.
+
+The research question is whether training with a mixture of degradations improves performance on corrupted images while preserving clean-image performance. Compare E2 with E1 for U-Net and E4 with E3 for DeepLabV3+. Read the [scores](#clean-and-combined-corruption-scores) before interpreting the reduction in performance drop.
+
+## Which version should I use?
+
+| Material | Availability and purpose |
+| --- | --- |
+| [Original seed-42 release](https://github.com/Elnathz/pdd2026-robust-segmentation/releases/tag/pdd2026-seed42) | The paper links to tag `pdd2026-seed42` at `1c6c4c0`. Its source notebooks have no saved cell outputs. The [original report](outputs/chapter4-ffbf043412d4) and evaluation bundle support offline inspection. |
+| `code.zip` | Local, unpublished package for reading notebooks 00–08 with saved outputs. It contains nine notebooks and four configuration files. Three local paths in the saved outputs of 00, 07 and 08 are masked. Extract the archive and open the notebooks without running cells. |
+| `results.zip` | Separate local, unpublished English report under `outputs/chapter4-c75b6ac99b5a/`. It contains 12 CSV files, five Markdown tables, six PNG figures, six PDFs and one manifest. Start with `table_13.md` for the full test comparison. |
+
+Both reports reference the same four run IDs, checkpoint and history hashes, and evaluation JSON. All 12 CSV files match byte for byte. The English figures use E1–E4 labels. Saved outputs in notebooks 07–08 retain the Indonesian labels *tanpa augmentasi* (without augmentation) and *dengan augmentasi* (with augmentation). Notebook 08 still names the original report directory. Its Table 16 preview omits middle rows. Use `table_16.csv` for all 100 rows.
+
+The two ZIPs are separate from the original release. Neither contains the Git history, full dataset, model checkpoints or complete evaluation bundle needed to repeat the workflow.
+
+## Repository layout
+
+| Path | What belongs here |
+| --- | --- |
+| [notebooks/](notebooks/) | Executable workflow and shared functions. See the [notebook guide](#notebook-workflow) before executing cells. |
+| [configs/](configs/) | Experiment and corruption parameters, DeepLab training settings and the recorded CUDA reference. |
+| [docs/](docs/) | Proposed protocol, dataset notes, environment records and experiment log. Some entries describe earlier plans. |
+| `data/` | Local raw files, audit, processed images and masks, and frozen test conditions. A clone provides placeholders. |
+| `experiments/E1/` through `experiments/E4/` | Local pilot and main run directories. The repository provides placeholders for these runs. |
+| [outputs/](outputs/) | Archived tables, figures, evaluation records, selected predictions and environment reports. |
 
 ## Read the published results
 
@@ -21,8 +46,6 @@ Start here to inspect the results without setting up Python or running notebooks
 
 Figure 2 shows [learning curves](outputs/chapter4-ffbf043412d4/fig_2.png). Figures 3 and 4 show [test performance](outputs/chapter4-ffbf043412d4/fig_3.png) and [corruption-specific drops](outputs/chapter4-ffbf043412d4/fig_4.png). Figures 5–7 show [augmentation effects](outputs/chapter4-ffbf043412d4/fig_5.png), [confusion matrices](outputs/chapter4-ffbf043412d4/fig_6.png), and [qualitative comparisons](outputs/chapter4-ffbf043412d4/fig_7.png).
 
-The [seed-42 release](https://github.com/Elnathz/pdd2026-robust-segmentation/releases/tag/pdd2026-seed42) packages the notebook sources, methodology documents, and published results for offline reading. The notebooks rely on a separate dataset and training artifacts for execution.
-
 ### Clean and combined-corruption scores
 
 | Experiment | Epochs completed | Best epoch | T0 mIoU (%) | T4 mIoU (%) | T0 − T4 (pp) |
@@ -34,11 +57,13 @@ The [seed-42 release](https://github.com/Elnathz/pdd2026-robust-segmentation/rel
 
 The CSV files contain the full-precision [test scores](outputs/chapter4-ffbf043412d4/test_seed_scores.csv), [drops](outputs/chapter4-ffbf043412d4/seed_drops.csv), and [checkpoint selections](outputs/chapter4-ffbf043412d4/selected_validation_runs.csv). Drops are calculated before rounding.
 
+For seed 42, augmentation increased foreground mIoU by **2.392 percentage points on T0 and 24.987 on T4** for U-Net. The corresponding differences for DeepLabV3+ were **3.056 and 22.526 percentage points**. These [paired differences](outputs/chapter4-ffbf043412d4/seed_augmentation_effects.csv) describe this seed only. Variation across training seeds remains unknown.
+
 ## Dataset and masks
 
 Use the [official PDD2026 Version 2 release](https://data.mendeley.com/datasets/fgtjn9kjkd/2) and preserve its partitioning. The published split contains **4,450 training**, **1,282 validation**, and **600 test** images, for **6,332** total. Inputs are RGB at **1024 × 1024**. The source labels are YOLO polygon text files.
 
-Place the dataset at the paths below. Notebook 02 reads the audit inputs. Notebook 03 builds a versioned processed dataset and SHA-256 manifest under `data/processed/pdd2026-v2/`. Keep the release files in `data/raw/` intact.
+Place the dataset at the paths below. Notebook 02 checks image and polygon pairs against `data.yaml` and records the inventory in `data/splits/pdd2026-v2-audit.json`. Notebook 03 checks those hashes before building the processed dataset and `data/processed/pdd2026-v2/manifest.json`. Keep the release files in `data/raw/` intact.
 
 ```text
 data/raw/FinalDataset_1024/
@@ -99,6 +124,8 @@ The evaluation accumulates a six-class confusion matrix over all pixels in each 
 
 ## Environment setup
 
+Skip setup to read the tables or inspect saved outputs. For execution, use a dedicated environment and a full Git clone. The [recorded CUDA environment](configs/cuda_run_reference.json) used Python 3.11.17, PyTorch 2.11.0+cu128, Torchvision 0.26.0+cu128, CUDA 12.8 and segmentation-models-pytorch 0.6.0. Training used mixed precision. Central evaluation used CUDA FP32.
+
 1. Clone this repository with Git. Open its root in JupyterLab or VS Code. Notebook helpers find the repository from `configs/` and `notebooks/`.
 2. Prepare a Python kernel with compatible PyTorch, Torchvision, segmentation-models-pytorch, NumPy, Pillow, OpenCV, PyYAML, pandas, matplotlib, tqdm, and Jupyter/IPython support. The [environment notes](docs/environment_specifications.md) and archived [evaluation software record](outputs/metrics/main-87aef9e25238/evaluation.json) describe the verified environment. Check wheel availability for the Python version, operating system, CUDA runtime, and GPU.
 3. Select the intended kernel and run [notebook 00](notebooks/00_environment_check.ipynb). Review the software inventory and synthetic CUDA forward-pass results before planning full-resolution training. The recorded CUDA runs used a shared RTX 5060 Laptop GPU under CUDA FP16 training. A small forward pass does not establish full-resolution batch capacity.
@@ -107,7 +134,9 @@ The evaluation accumulates a six-class confusion matrix over all pixels in each 
 
 ## Notebook workflow
 
-Run only the notebook and cells needed for your task. Review write and training flags before using **Run All**.
+**Avoid Run All when inspecting results.** Notebook 05 defaults to `RUN_MAIN = True` and 06 to `ACTION = "main"`. With prerequisites in place these can start training. Notebook 07 enables `RUN_EVALUATION = True` and 08 enables `EXPORT_CHAPTER = True`. For passive viewing, open saved outputs without executing any cells.
+
+For a fresh experiment, check the environment first, then follow 02–04 for data preparation and pilot setup. The task notebooks load 01 for shared logic. Complete pilots in 05–06, return to 04 for protocol approval and freezing, then run the approved main experiments in 05–06. Evaluate centrally in 07 and prepare the report in 08.
 
 | Notebook | Role | Inputs and side effects |
 | --- | --- | --- |
@@ -129,7 +158,9 @@ See the [experiment log](docs/experiment_log.md) for the recorded workflow and t
 
 **Inspect the historical results.** Use the committed Markdown tables, CSV files, and figures linked above. The archived evaluation JSON uses schema 2. It contains confusion counts, evaluated seeds, and evidence linking the scores to the selected runs and frozen test manifest.
 
-**Regenerate the report locally.** Use a Git clone with the original history, including the revision in the training reference. Restore the exact processed dataset, frozen test suite, checkpoint files, and histories that match the archived bundle. In notebook 08, point `EVALUATION_FILE` at `ROOT / "outputs/metrics/main-87aef9e25238/evaluation.json"` and leave historical run selection enabled. Set `EXPORT_CHAPTER = False` to display Tables 12–16 and Figures 2–7 without creating another export directory.
+**Regenerate the report locally.** The historical verification code in notebook 01 reads notebook sources from Git revision `89ea423ef76fc9d24505f2dd5c0939a6b568467c`. Verify that your clone contains this revision. Restore the matching processed dataset, frozen test suite, run records, checkpoint files and histories. Obtain the corresponding protocol lock from the experiment team where required. The historical lock does not authorize training with changed sources.
+
+In notebook 08, point `EVALUATION_FILE` at `ROOT / "outputs/metrics/main-87aef9e25238/evaluation.json"` and leave historical run selection enabled. Set `EXPORT_CHAPTER = False` to display Tables 12–16 and Figures 2–7 without creating another export directory. Notebook 07 supplies Indonesian model labels to 08. The English export is a separate presentation of the recorded evaluation.
 
 **Check archive integrity.** From the repository root, run this Python 3 snippet to validate the chapter files, the linked evaluation JSON, and each published prediction mask against the recorded SHA-256 values. It uses only the standard library and reads the published files.
 
@@ -155,13 +186,16 @@ for path, digest in expected.items():
 print(f"Verified {len(expected)} artifact hashes.")
 ~~~
 
+For the original archive, the check covers 29 chapter files, one evaluation JSON and 24 prediction masks. To check the English export alongside the same evaluation bundle, extract `results.zip` at the repository root and change only `chapter` to `Path("outputs/chapter4-c75b6ac99b5a")`. Preserve the original line endings. A matching hash confirms file integrity. It cannot establish that retraining would produce the same scores.
+
 **Run a new evaluation.** Prepare the official raw release, matching processed manifest, approved protocol, compatible checkpoints, and run histories. Use one inference environment for the full suite. Build frozen test images once for a given fingerprint and verify the manifest before evaluating each checkpoint. Preserve the generated evaluation bundle and chapter manifest together. The repository distributes the results and selected prediction masks. Full datasets, frozen test images, checkpoints, pilot artifacts, and individual execution outputs remain separate.
 
 ## Interpretation and limitations
 
 - The published comparison contains one seed. Sample standard deviation across seeds is undefined. Seeds 43 and 44 are part of the configured study and are absent from the published tables.
 - The release audit found that **20 of 600** test images have an exact byte match in training. The published evaluation retains the official split. This overlap limits claims about independent generalization.
-- Early stopping differs between architectures. The cross-architecture comparison therefore reflects complete configurations. The paired comparison within each architecture holds the stopping rule fixed.
+- The proposed protocol describes 50 epochs for all models. The recorded DeepLab runs used patience 10 with a 50-epoch cap. E3 stopped at epoch 33 and E4 reached 50. Cross-architecture comparisons therefore reflect complete configurations. Each within-architecture pair shares a stopping rule.
+- The experiment tests a combined augmentation policy. It cannot isolate the training contribution of noise, blur or brightness and contrast individually.
 - Robustness requires reading clean mIoU, corrupted mIoU, and the signed drop together. The T1–T4 grid characterizes test corruptions for the combined training treatment.
 - Qualitative images illustrate selected cases. Use split-wide scores and per-class support for conclusions about overall performance.
 
